@@ -89,6 +89,16 @@ function AnimatedRoutes() {
   );
 }
 
+function FloatingConsultation() {
+  const { pathname } = useLocation();
+  if (pathname === "/login" || pathname === "/admin") return null;
+  return (
+    <Link to="/consultation" className="fixed bottom-5 right-5 z-[70] inline-flex items-center gap-2 rounded-full bg-red-700 px-5 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-red-900/25 transition hover:-translate-y-1 hover:bg-red-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-red-300" aria-label="Book a consultation">
+      <span aria-hidden="true">✦</span> Consultation
+    </Link>
+  );
+}
+
 function App() {
   return (
     <Router>
@@ -99,9 +109,7 @@ function App() {
 
         <Navbar />
         <PremiumCursor />
-        <Link to="/consultation" className="fixed bottom-5 right-5 z-[70] inline-flex items-center gap-2 rounded-full bg-red-700 px-5 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-red-900/25 transition hover:-translate-y-1 hover:bg-red-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-red-300" aria-label="Book a consultation">
-          <span aria-hidden="true">✦</span> Consultation
-        </Link>
+        <FloatingConsultation />
 
         {/* Page Content */}
         <AnimatedRoutes />

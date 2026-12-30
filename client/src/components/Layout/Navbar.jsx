@@ -150,7 +150,7 @@ export default function Navbar() {
                     Logout
                   </button>
                 </>
-              ) : (
+              ) : !isLoginPage ? (
                 <Link
                   to={adminLoginPath}
                   className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
@@ -159,7 +159,7 @@ export default function Navbar() {
                 >
                   Admin Login
                 </Link>
-              )}
+              ) : null}
               <Link
                 to="/consultation"
                 className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-red-200 transition-all duration-200 hover:bg-red-700"
@@ -287,7 +287,7 @@ export default function Navbar() {
                 Logout
               </button>
             </div>
-          ) : (
+          ) : !isLoginPage ? (
             <Link
               to={adminLoginPath}
               onClick={() => setIsOpen(false)}
@@ -296,7 +296,7 @@ export default function Navbar() {
             >
               Admin Login
             </Link>
-          )}
+          ) : null}
           <Link
             to="/consultation"
             onClick={() => setIsOpen(false)}
