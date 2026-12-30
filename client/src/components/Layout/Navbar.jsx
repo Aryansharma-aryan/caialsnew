@@ -23,6 +23,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const adminLoginPath = "/login";
   const adminPanelPath = "/admin";
+  const isLoginPage = location.pathname === adminLoginPath;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -81,9 +82,11 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/90 shadow-lg shadow-slate-900/10 backdrop-blur-xl"
-            : "bg-white/80 backdrop-blur-xl"
+          isLoginPage
+            ? "border-b border-slate-200 bg-white shadow-sm"
+            : scrolled
+              ? "bg-white/90 shadow-lg shadow-slate-900/10 backdrop-blur-xl"
+              : "bg-white/80 backdrop-blur-xl"
         }`}
       >
         {/* Top accent bar */}
@@ -133,7 +136,7 @@ export default function Navbar() {
                 <>
                   <Link
                     to={adminPanelPath}
-                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
+                    className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     Admin Panel
@@ -150,8 +153,9 @@ export default function Navbar() {
               ) : (
                 <Link
                   to={adminLoginPath}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
+                  className={`inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-200 ${isLoginPage ? "bg-red-50 text-red-700 ring-1 ring-red-100" : "bg-slate-950 text-white shadow-md hover:bg-slate-800"}`}
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  aria-current={isLoginPage ? "page" : undefined}
                 >
                   Admin Login
                 </Link>
