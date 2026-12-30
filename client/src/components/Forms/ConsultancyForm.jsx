@@ -31,6 +31,8 @@ const visaTypes = [
   "Religious Visa",
   "UK Visa",
   "Canada Visa / Canada PR",
+  "Power of Attorney (POA)",
+  "Pension Life Certificate",
   "Other",
 ];
 

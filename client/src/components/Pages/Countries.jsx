@@ -44,7 +44,7 @@ export default function Countries() {
         <AnimatedImmigrationBackdrop />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <p className="section-kicker">Countries</p>
-        <h1 className="premium-title mt-4 max-w-5xl text-6xl sm:text-7xl">
+        <h1 className="premium-title mt-4 max-w-5xl text-4xl sm:text-6xl lg:text-7xl">
           Country-focused immigration and visa support from Fremont
         </h1>
         <p className="premium-text mt-6 max-w-3xl text-lg">

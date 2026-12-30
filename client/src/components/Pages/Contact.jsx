@@ -6,7 +6,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { API_BASE_URL } from "../../config/api";
 import SEO, { breadcrumbSchema } from "../SEO/SEO";
 import {
-  addressLine,
   businessName,
   email,
   officeLocations,
@@ -68,12 +67,16 @@ function ContactRequestForm() {
 }
 
 export default function Contact() {
+  const [selectedOffice, setSelectedOffice] = useState(officeLocations[0]);
+  const mapSource = `https://maps.google.com/maps?q=${encodeURIComponent(selectedOffice.address)}&output=embed`;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(selectedOffice.address)}`;
+
   return (
     <main className="premium-shell text-slate-900">
       <ToastContainer position="top-right" autoClose={3500} />
       <SEO
-        title="Contact CAIALS Immigration Services Fremont CA"
-        description="Contact CAIALS Immigration Services at 2450 Peralta Blvd, Suite #107, Fremont, CA 94536 for immigration, visa, OCI, Indian passport, and Canada PR support."
+        title="Contact CAIALS in Fremont & Tracy, CA | Immigration Services"
+        description="Contact CAIALS for immigration and visa document support. Visit our Fremont office at 2450 Peralta Blvd, Suite #107, or our Tracy office at 1660 W Linne Road, Unit J24."
         keywords="immigration services Fremont CA, visa consultant near Fremont, CAIALS contact"
         schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])]}
       />
@@ -82,7 +85,7 @@ export default function Contact() {
         <AnimatedImmigrationBackdrop />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <p className="section-kicker">Contact</p>
-        <h1 className="premium-title mt-4 max-w-5xl text-6xl sm:text-7xl">
+        <h1 className="premium-title mt-4 max-w-5xl text-4xl sm:text-6xl lg:text-7xl">
           Visit or contact CAIALS Immigration Services in Fremont, CA
         </h1>
         <p className="premium-text mt-6 max-w-3xl text-lg">
@@ -119,13 +122,20 @@ export default function Contact() {
         <div className="premium-card overflow-hidden rounded-[1.75rem] p-3">
           <div className="rounded-[1.4rem] bg-slate-950 p-5 text-white">
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-red-200">Map and directions</p>
-            <h2 className="mt-2 text-2xl font-bold">Fremont Office</h2>
-            <p className="mt-2 text-sm leading-6 text-white/70">{addressLine}</p>
-            <p className="mt-3 text-sm font-semibold text-red-100">Tracy Office: 1660 W Linne Road, Unit J24, Tracy, CA 95376</p>
+            <h2 className="mt-2 text-2xl font-bold">{selectedOffice.name}</h2>
+            <p className="mt-2 text-sm leading-6 text-white/70">{selectedOffice.address}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 px-1 pt-3" aria-label="Choose office location">
+            {officeLocations.map((office) => (
+              <button key={office.name} type="button" onClick={() => setSelectedOffice(office)} aria-pressed={selectedOffice.name === office.name}
+                className={`min-h-11 rounded-xl px-3 py-2 text-sm font-bold transition ${selectedOffice.name === office.name ? "bg-red-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-red-700"}`}>
+                {office.name}
+              </button>
+            ))}
           </div>
           <iframe
-            title="CAIALS Immigration Services Fremont CA Map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3154.0!2d-122.030742!3d37.548547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fbf0a2a5c8d4f%3A0xa9e48742da5f3af5!2s2450%20Peralta%20Blvd%20%23107%2C%20Fremont%2C%20CA%2094536!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
+            title={`Map for CAIALS ${selectedOffice.name}`}
+            src={mapSource}
             width="100%"
             height="430"
             style={{ border: 0, display: "block", borderRadius: "1.25rem", marginTop: "0.75rem" }}
@@ -135,7 +145,7 @@ export default function Contact() {
           />
           <a
             className="premium-button mt-4 inline-flex px-6 py-3 text-sm font-bold"
-            href="https://www.google.com/maps/dir//2450+Peralta+Blvd+%23107,+Fremont,+CA+94536"
+            href={directionsUrl}
             target="_blank"
             rel="noreferrer"
           >

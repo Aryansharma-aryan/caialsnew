@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 /* eslint-disable react-refresh/only-export-components */
-import { businessName, email, phone, siteUrl } from "../../data/seoContent";
+import { businessName, email, officeLocations, phone, siteUrl } from "../../data/seoContent";
 
 const imageUrl = `${siteUrl}/android-chrome-512x512.png`;
 
@@ -26,32 +26,42 @@ function setCanonical(url) {
   link.setAttribute("href", url);
 }
 
-export function localBusinessSchema() {
+export function localBusinessSchema(office = officeLocations[0]) {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService"],
-    name: businessName,
+    "@id": `${siteUrl}/#${office.city.toLowerCase()}-office`,
+    name: `${businessName} — ${office.name}`,
     url: siteUrl,
     image: imageUrl,
     telephone: phone,
     email,
     description:
-      "Professional immigration, visa, OCI, Indian passport, and documentation support in Fremont, CA for Bay Area, USA, and Indian clients.",
+      `Visa, immigration document, OCI, and Indian passport preparation support at the CAIALS ${office.name} in ${office.city}, California.`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "2450 Peralta Blvd, Suite #107",
-      addressLocality: "Fremont",
+      streetAddress: office.streetAddress,
+      addressLocality: office.city,
       addressRegion: "CA",
-      postalCode: "94536",
+      postalCode: office.postalCode,
       addressCountry: "US",
     },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address)}`,
     areaServed: [
-      { "@type": "City", name: "Fremont" },
+      { "@type": "City", name: office.city },
       { "@type": "AdministrativeArea", name: "Bay Area" },
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "India" },
     ],
-    priceRange: "$$",
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: businessName,
+    url: `${siteUrl}/`,
   };
 }
 
@@ -83,14 +93,14 @@ export function breadcrumbSchema(items) {
   };
 }
 
-export default function SEO({ title, description, keywords, schema = [], robots = "index, follow" }) {
+export default function SEO({ title, description, schema = [], robots = "index, follow" }) {
   const location = useLocation();
-  const canonical = `${siteUrl}${location.pathname === "/" ? "/" : location.pathname}`;
+  const canonicalPath = location.pathname === "/faqs" ? "/faq" : location.pathname;
+  const canonical = `${siteUrl}${canonicalPath === "/" ? "/" : canonicalPath}`;
 
   useEffect(() => {
     document.title = title;
     setMeta('meta[name="description"]', "content", description);
-    setMeta('meta[name="keywords"]', "content", keywords || "");
     setMeta('meta[name="author"]', "content", businessName);
     setMeta('meta[name="robots"]', "content", robots);
     setMeta('meta[property="og:title"]', "content", title);
@@ -102,21 +112,17 @@ export default function SEO({ title, description, keywords, schema = [], robots 
     setMeta('meta[name="twitter:title"]', "content", title);
     setMeta('meta[name="twitter:description"]', "content", description);
     setMeta('meta[name="twitter:image"]', "content", imageUrl);
-    setMeta('meta[name="geo.region"]', "content", "US-CA");
-    setMeta('meta[name="geo.placename"]', "content", "Fremont");
-    setMeta('meta[name="geo.position"]', "content", "37.5483;-121.9886");
-    setMeta('meta[name="ICBM"]', "content", "37.5483, -121.9886");
     setCanonical(canonical);
 
     document.querySelectorAll("script[data-seo-schema]").forEach((node) => node.remove());
-    [localBusinessSchema(), ...schema].forEach((entry) => {
+    [websiteSchema(), ...officeLocations.map((office) => localBusinessSchema(office)), ...schema].forEach((entry) => {
       const script = document.createElement("script");
       script.type = "application/ld+json";
       script.dataset.seoSchema = "true";
       script.text = JSON.stringify(entry);
       document.head.appendChild(script);
     });
-  }, [canonical, description, keywords, robots, schema, title]);
+  }, [canonical, description, robots, schema, title]);
 
   return null;
 }

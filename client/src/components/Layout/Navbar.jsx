@@ -10,8 +10,7 @@ const navLinks = [
   { name: "Countries", path: "/countries" },
   { name: "Process", path: "/process" },
   { name: "FAQ", path: "/faq" },
-  { name: "Contact", path: "/contact" },
-  { name: "Consultation", path: "/consultation" }
+  { name: "Contact", path: "/contact" }
 ];
 
 export default function Navbar() {
@@ -94,7 +93,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 md:h-20">
 
             {/* Logo */}
-            <Link to="/" className="flex items-center shrink-0">
+            <Link to="/" className="flex min-w-[180px] shrink-0 items-center justify-start xl:w-[190px]" aria-label="CAIALS home">
               <img
                 src={logo}
                 alt="CAIALS Immigration Services in Fremont CA"
@@ -110,7 +109,7 @@ export default function Navbar() {
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`relative rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-colors duration-200 group ${
+                    className={`relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold tracking-wide transition-colors duration-200 group ${
                       isActive
                         ? "bg-red-50 text-red-700"
                         : "text-slate-700 hover:bg-slate-100 hover:text-red-700"
@@ -134,7 +133,7 @@ export default function Navbar() {
                 <>
                   <Link
                     to={adminPanelPath}
-                    className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
                   >
                     Admin Panel
@@ -151,7 +150,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   to={adminLoginPath}
-                  className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
                   Admin Login
@@ -159,7 +158,7 @@ export default function Navbar() {
               )}
               <Link
                 to="/consultation"
-                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-red-200 transition-all duration-200 hover:bg-red-700"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-red-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-red-200 transition-all duration-200 hover:bg-red-700"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">

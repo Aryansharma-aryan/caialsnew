@@ -3,8 +3,8 @@ export const businessName = "CAIALS Immigration Services";
 export const addressLine = "2450 Peralta Blvd, Suite #107, Fremont, CA 94536";
 export const tracyAddressLine = "1660 W Linne Road, Unit J24, Tracy, CA 95376";
 export const officeLocations = [
-  { name: "Fremont Office", address: addressLine },
-  { name: "Tracy Office", address: tracyAddressLine },
+  { name: "Fremont Office", address: addressLine, streetAddress: "2450 Peralta Blvd, Suite #107", city: "Fremont", postalCode: "94536" },
+  { name: "Tracy Office", address: tracyAddressLine, streetAddress: "1660 W Linne Road, Unit J24", city: "Tracy", postalCode: "95376" },
 ];
 export const phone = "+1 (408) 422-8585";
 export const phoneHref = "tel:+14084228585";
@@ -232,6 +232,30 @@ export const servicePages = [
       ["Do you support UK visitor visa applications?", "Yes. We help organize UK visitor visa forms and supporting evidence."],
       ["Can you help clients in India?", "Yes. We serve Indian clients remotely for eligible visa and documentation support."],
     ],
+  },
+  {
+    slug: "power-of-attorney",
+    title: "Power of Attorney Document Support",
+    shortTitle: "Power of Attorney (POA)",
+    metaTitle: "Power of Attorney Support Fremont & Tracy | CAIALS",
+    metaDescription: "Need a Power of Attorney for use in India? CAIALS helps Fremont and Tracy clients organize the document, identity records, witness details, and consular steps.",
+    intro: "CAIALS helps clients organize a Power of Attorney (POA) document package for review and execution. Requirements depend on the document's purpose, the receiving authority, and where it will be signed.",
+    keywords: "power of attorney India, POA document support, Indian consular documents",
+    services: ["Clarify the purpose and receiving authority's requirements", "Organize grantor and attorney-in-fact details", "Prepare a document and supporting-paper checklist", "Coordinate next steps for notarization, witnesses, and consular attestation when applicable"],
+    documents: ["Current passport and government photo ID of the person granting the POA", "Proof of current address", "Full legal name, address, and contact details for the person receiving authority", "Property, bank, or other matter details the POA must cover", "Draft POA or instructions from the receiving institution, if available", "Recent passport photos if requested by the relevant consulate", "Witness details and witness IDs if required", "Proof of status or relationship documents when requested by the receiving authority"],
+    faqs: [["Can one POA format be used for every purpose?", "No. The receiving bank, registry, court, or other authority may require specific wording or a prescribed format. Confirm its requirements before signing."], ["Does CAIALS provide legal advice or draft legal clauses?", "CAIALS can help organize the document process. For legal drafting or advice, consult a qualified lawyer."], ["Do I always need consular attestation?", "Not always. The requirements depend on where it is signed and where it will be used. Confirm the applicable route with the receiving authority and consulate." ]],
+  },
+  {
+    slug: "pension-life-certificate",
+    title: "Pension Life Certificate Support",
+    shortTitle: "Pension Life Certificate",
+    metaTitle: "Pension Life Certificate Fremont & Tracy | CAIALS",
+    metaDescription: "Pension life certificate document support for Fremont and Tracy pensioners, including identity and PPO details. We help organize the certificate package for the relevant authority.",
+    intro: "A life certificate may be requested by a pension authority or bank to confirm that a pensioner is living. CAIALS helps pensioners and families prepare the identity and pension details needed for the correct submission route.",
+    keywords: "pension life certificate, pensioner life certificate India, life certificate support USA",
+    services: ["Identify the pension authority and accepted certificate route", "Organize pensioner identity and pension details", "Prepare a checklist for appointment or submission", "Review the certificate package for completeness before the pensioner submits it"],
+    documents: ["Pensioner's current passport or government photo ID", "Pension Payment Order (PPO) number or pension account reference", "Pensioner's date of birth and current address", "Bank passbook or account details if requested by the pension authority", "Recent photograph if required by the accepted certificate form", "Existing pension certificate or authority-specific life certificate form", "Contact details for the pension disbursing bank or authority", "Authorization and representative ID if a family member is coordinating"],
+    faqs: [["Which life certificate form should I use?", "Use the form and submission route accepted by the pension disbursing authority. Confirm current requirements with that authority before arranging certification."], ["Can someone submit the certificate for the pensioner?", "Some authorities allow representative or digital routes and others require the pensioner to appear. Confirm the current rules with the pension authority."], ["Does a life certificate guarantee pension processing?", "No. The pension authority or bank controls acceptance and processing. CAIALS can help organize the requested documents." ]],
   },
 ];
 

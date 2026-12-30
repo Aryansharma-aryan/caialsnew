@@ -6,15 +6,6 @@ export function AnimatedImmigrationBackdrop() {
   return (
     <div className="cinematic-bg" aria-hidden="true">
       <div className="flight-path" />
-      <div className="absolute left-[8%] top-[18%] hidden rounded-2xl border border-white/70 bg-white/60 px-5 py-4 text-sm font-bold text-slate-700 shadow-xl backdrop-blur md:block">
-        Visa file review
-      </div>
-      <div className="absolute right-[10%] top-[22%] hidden rounded-2xl border border-white/70 bg-white/70 px-5 py-4 text-sm font-bold text-slate-700 shadow-xl backdrop-blur lg:block">
-        Fremont to worldwide
-      </div>
-      <div className="absolute bottom-[16%] left-[18%] hidden rounded-2xl border border-white/70 bg-white/70 px-5 py-4 text-sm font-bold text-slate-700 shadow-xl backdrop-blur md:block">
-        Documents organized
-      </div>
     </div>
   );
 }
@@ -206,15 +197,15 @@ export function ServiceSearchDirectory() {
           <Link
             key={service.slug}
             to={`/${service.slug}`}
-            className="premium-card hover-lift reveal-up rounded-[1.5rem] p-6"
+            className="premium-card hover-lift reveal-up service-directory-card flex h-full flex-col rounded-[1.5rem] p-6"
             style={{ animationDelay: `${index * 45}ms` }}
           >
             <p className="text-xs font-black uppercase tracking-[0.14em] text-red-700">
               {service.shortTitle}
             </p>
             <h3 className="mt-3 text-2xl font-extrabold text-slate-950">{service.title}</h3>
-            <p className="premium-text mt-3 text-sm">{service.metaDescription}</p>
-            <span className="mt-5 inline-flex rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-red-700">
+            <p className="premium-text mt-3 line-clamp-4 text-sm">{service.metaDescription}</p>
+            <span className="mt-auto inline-flex min-h-11 items-center self-start rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-red-700">
               Open detailed page
             </span>
           </Link>
