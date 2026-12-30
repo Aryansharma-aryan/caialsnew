@@ -153,7 +153,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   to={adminLoginPath}
-                  className={`inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-200 ${isLoginPage ? "bg-red-50 text-red-700 ring-1 ring-red-100" : "bg-slate-950 text-white shadow-md hover:bg-slate-800"}`}
+                  className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-slate-950 px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:bg-slate-800"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                   aria-current={isLoginPage ? "page" : undefined}
                 >

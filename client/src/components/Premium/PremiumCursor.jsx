@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 export default function PremiumCursor() {
+  const { pathname } = useLocation();
+  const isAdminScreen = pathname === "/login" || pathname === "/admin";
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [active, setActive] = useState(false);
 
   useEffect(() => {
+    if (isAdminScreen) return undefined;
     const move = (event) => setPosition({ x: event.clientX, y: event.clientY });
     const over = (event) => {
       const target = event.target;
@@ -17,7 +21,9 @@ export default function PremiumCursor() {
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", over);
     };
-  }, []);
+  }, [isAdminScreen]);
+
+  if (isAdminScreen) return null;
 
   return (
     <div
