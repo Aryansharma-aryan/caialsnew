@@ -49,6 +49,13 @@ try {
     ...servicePages.map(({ slug }) => `/${slug}`),
   ];
   const template = await readFile(resolve(outputDirectory, "index.html"), "utf8");
+  const manifest = JSON.parse(await readFile(resolve(outputDirectory, ".vite/manifest.json"), "utf8"));
+  const builtAssets = Object.entries(manifest)
+    .filter(([source]) => source.startsWith("src/assets/"))
+    .map(([source, output]) => [
+      `/${source}`,
+      `/${output.file}`,
+    ]);
 
   for (const path of routes) {
     const head = {};
@@ -60,6 +67,7 @@ try {
     let html = template
       .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHTML(head.title)}</title>`)
       .replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+    for (const [source, built] of builtAssets) html = html.replaceAll(source, built);
     html = replaceMeta(html, "name", "description", head.description);
     html = replaceMeta(html, "name", "robots", head.robots);
     html = replaceMeta(html, "property", "og:title", head.title);
