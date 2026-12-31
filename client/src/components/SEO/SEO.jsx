@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { createContext, useContext, useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 /* eslint-disable react-refresh/only-export-components */
 import { businessName, email, officeLocations, phone, siteUrl } from "../../data/seoContent";
 
 const imageUrl = `${siteUrl}/android-chrome-512x512.png`;
+export const SEOCollectorContext = createContext(null);
 
 function setMeta(selector, attr, value) {
   let tag = document.head.querySelector(selector);
@@ -95,8 +96,12 @@ export function breadcrumbSchema(items) {
 
 export default function SEO({ title, description, schema = [], robots = "index, follow" }) {
   const location = useLocation();
-  const canonicalPath = location.pathname === "/faqs" ? "/faq" : location.pathname;
+  const collectSEO = useContext(SEOCollectorContext);
+  const canonicalPath = location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
   const canonical = `${siteUrl}${canonicalPath === "/" ? "/" : canonicalPath}`;
+  const entries = useMemo(() => [websiteSchema(), ...officeLocations.map((office) => localBusinessSchema(office)), ...schema], [schema]);
+
+  if (collectSEO) collectSEO({ title, description, robots, canonical, imageUrl, schema: entries });
 
   useEffect(() => {
     document.title = title;
@@ -115,14 +120,14 @@ export default function SEO({ title, description, schema = [], robots = "index, 
     setCanonical(canonical);
 
     document.querySelectorAll("script[data-seo-schema]").forEach((node) => node.remove());
-    [websiteSchema(), ...officeLocations.map((office) => localBusinessSchema(office)), ...schema].forEach((entry) => {
+    entries.forEach((entry) => {
       const script = document.createElement("script");
       script.type = "application/ld+json";
       script.dataset.seoSchema = "true";
       script.text = JSON.stringify(entry);
       document.head.appendChild(script);
     });
-  }, [canonical, description, robots, schema, title]);
+  }, [canonical, description, entries, robots, title]);
 
   return null;
 }

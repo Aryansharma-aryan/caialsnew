@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import SEO, { breadcrumbSchema, faqSchema } from "../SEO/SEO";
 import {
   businessName,
@@ -17,6 +17,7 @@ import {
   SearchableFaq,
   ServiceMarquee,
 } from "../Premium/DynamicBlocks";
+import NotFound from "./NotFound";
 
 const commonDocuments = [
   "Passport and identity documents",
@@ -43,7 +44,7 @@ export default function ServicePage() {
   const { slug } = useParams();
   const service = servicePages.find((item) => item.slug === slug);
 
-  if (!service) return <Navigate to="/services" replace />;
+  if (!service) return <NotFound />;
 
   const related = serviceLinks.filter((link) => link.path !== `/${service.slug}`);
   const requiredDocuments = service.documents || serviceDocumentGuides[service.slug] || commonDocuments;

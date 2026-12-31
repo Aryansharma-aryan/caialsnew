@@ -16,9 +16,7 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(
-    Boolean(localStorage.getItem("adminToken"))
-  );
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const adminLoginPath = "/login";
@@ -39,6 +37,9 @@ export default function Navbar() {
 
   // Keep auth state in sync across tabs.
   useEffect(() => {
+    const initialSync = window.setTimeout(() => {
+      setIsAdminLoggedIn(Boolean(localStorage.getItem("adminToken")));
+    }, 0);
     const handleStorage = (event) => {
       if (event.key === "adminToken") {
         setIsAdminLoggedIn(Boolean(event.newValue));
@@ -46,7 +47,10 @@ export default function Navbar() {
     };
 
     window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+    return () => {
+      window.clearTimeout(initialSync);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   // If login succeeds and token is set, move admin directly to panel.

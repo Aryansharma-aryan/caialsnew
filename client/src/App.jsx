@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
 
 // Components
 import Navbar from "./components/Layout/Navbar";
@@ -23,6 +23,7 @@ const DocumentChecklist = lazy(() => import("./components/Pages/DocumentChecklis
 const Process = lazy(() => import("./components/Pages/Process"));
 const AdminPanel = lazy(() => import("./Admin/AdminPanel"));
 const AdminLogin = lazy(() => import("./components/adminLogin"));
+const NotFound = lazy(() => import("./components/Pages/NotFound"));
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -69,7 +70,7 @@ function AnimatedRoutes() {
         <Route path="/services" element={<Services />} />
         <Route path="/countries" element={<Countries />} />
         <Route path="/faq" element={<FAQ />} />
-        <Route path="/faqs" element={<FAQ />} />
+        <Route path="/faqs" element={<Navigate to="/faq" replace />} />
         <Route path="/document-checklist" element={<DocumentChecklist />} />
         <Route path="/process" element={<Process />} />
         <Route path="/consultation" element={<ConsultationForm />} />
@@ -83,6 +84,7 @@ function AnimatedRoutes() {
           }
         />
         <Route path="/:slug" element={<ServicePage />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
     </main>
@@ -99,9 +101,8 @@ function FloatingConsultation() {
   );
 }
 
-function App() {
+export function AppContent() {
   return (
-    <Router>
       <div className="flex flex-col min-h-screen">
         
         {/* Navbar always visible */}
@@ -116,8 +117,11 @@ function App() {
         <Footer/>
 
       </div>
-    </Router>
   );
+}
+
+function App() {
+  return <Router><AppContent /></Router>;
 }
 
 export default App;
